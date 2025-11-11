@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aneesh | Digital Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#fbfdff 0%, #f3f8ff 50%, #eef6ff 100%);
+      color:#0f2433;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* Background circles */
+    .bg-orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:0.9;pointer-events:none;z-index:-3}
+    .orb-a{width:440px;height:440px;left:-120px;top:-100px;background:radial-gradient(circle,#dff4ff 0%, rgba(0,140,255,0.15) 25%, transparent 60%);animation:orbMoveA 16s ease-in-out infinite alternate}
+    .orb-b{width:520px;height:520px;right:-160px;bottom:-140px;background:radial-gradient(circle,#eaf7ff 0%, rgba(0,120,255,0.12) 30%, transparent 60%);animation:orbMoveB 20s ease-in-out infinite alternate}
+    @keyframes orbMoveA{from{transform:translateY(0)}to{transform:translateY(40px)}}
+    @keyframes orbMoveB{from{transform:translateY(0)}to{transform:translateY(-40px)}}
+
+    /* Header */
+    header{
+      position:sticky;top:12px;z-index:1000;
+      margin:20px 6%;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 20px;
+      border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(250,252,255,0.7));
+      border:1px solid rgba(0,120,255,0.08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+    }
+    .brand h1{color:#0078ff;font-size:1.4rem;font-weight:700}
+    .brand small{color:#3b5568;font-weight:600;font-size:0.9rem}
+    nav{display:flex;gap:20px;align-items:center}
+    nav a{font-weight:600;color:#0f2433;padding:8px 10px;border-radius:8px;transition:all .2s}
+    nav a:hover{color:#fff;background:linear-gradient(90deg,#0078ff,#00aaff)}
+
+    /* ✅ Added CV Button */
+    .cv-btn{
+      background:linear-gradient(90deg,#0078ff,#00aaff);
+      color:#fff;
+      font-weight:700;
+      padding:8px 16px;
+      border-radius:10px;
+      box-shadow:0 4px 14px rgba(0,120,255,0.3);
+      transition:all 0.3s ease;
+    }
+    .cv-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 6px 18px rgba(0,120,255,0.45);
+    }
+
+    /* General Sections */
+    main{padding:60px 6% 80px 6%}
+    section{padding:70px 0;text-align:center}
+    .container{max-width:1100px;margin:0 auto;padding:0 6%}
+    .section-title{color:#0078ff;font-weight:800;font-size:1.5rem;margin-bottom:20px;text-transform:uppercase}
+
+    /* Hero */
+    .hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:50px;min-height:80vh;text-align:center}
+    .photo-card{
+      border-radius:20px;padding:24px;width:320px;
+      background:white;border:1px solid rgba(0,120,255,0.08);
+      box-shadow:0 20px 60px rgba(0,40,120,0.08);
+    }
+    .photo-wrap{width:200px;height:200px;border-radius:50%;overflow:hidden;margin:0 auto 16px;border:5px solid rgba(0,120,255,0.15)}
+    .photo-wrap img{width:100%;height:100%;object-fit:cover}
+    .photo-badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+    .badge{background:rgba(0,120,255,0.08);padding:6px 12px;border-radius:999px;color:#0078ff;font-weight:700;font-size:0.85rem}
+    .headline{font-size:2.4rem;color:#071428;margin-top:8px}
+    .typing{margin-top:12px;color:#526a7a;font-size:1.05rem}
+
+    /* Education Section */
+    .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:30px}
+    .edu-card{
+      background:white;border-radius:14px;padding:22px;text-align:left;
+      box-shadow:0 12px 30px rgba(0,0,0,0.05);
+      transition:all .3s;
+    }
+    .edu-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,120,255,0.15)}
+    .edu-card h3{color:#0078ff;font-size:1.2rem;margin-bottom:6px}
+    .edu-card h4{color:#0f2433;font-weight:600;margin-bottom:4px}
+    .edu-card p{color:#526a7a;font-size:0.95rem}
+
+    /* Media Sections */
+    .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:24px}
+    .media-card{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,0.05);transition:all .3s}
+    .media-card img{width:100%;height:240px;object-fit:cover;transition:transform .4s}
+    .media-card:hover img{transform:scale(1.05)}
+    .media-overlay{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.55));color:white;font-weight:700;font-size:1rem;transform:translateY(35%);transition:transform .3s}
+    .media-card:hover .media-overlay{transform:translateY(0)}
+
+    footer{text-align:center;padding:20px 6%;color:#405565;font-size:0.9rem;margin-top:30px}
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header>
+    <div class="brand">
+      <h1>Aneesh</h1>
+      <small>MCA • Aspiring Data Scientist</small>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+      <!-- ✅ Added CV Button -->
+      <a class="cv-btn" href="Aneesh_Bhatia_Advanced_Professional_CV.pdf" target="_blank">📄 View CV</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <aside class="photo-card">
+        <div class="photo-wrap">
+          <img src="Gemini_Generated_Image_khpnnvkhpnnvkhpn.png" alt="Aneesh Photo">
+        </div>
+        <div class="photo-meta">
+          <h3>Aneesh</h3>
+          <p>MCA Student • Aspiring Data Scientist</p>
+        </div>
+        <div class="photo-badges">
+          <span class="badge">C++</span>
+          <span class="badge">Python</span>
+          <span class="badge">SQL</span>
+          <span class="badge">Data Viz</span>
+        </div>
+      </aside>
+      <div class="intro">
+        <div class="headline">Crafting Data-Driven Solutions & Visualizations</div>
+        <div class="typing" id="typing">MCA Student • Aspiring Data Scientist</div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">About Me</div>
+        <p><strong>Hello! I'm Aneesh.</strong> I'm an MCA student passionate about technology, data, and building efficient solutions. I aim to become a data scientist — combining programming, math, and storytelling to transform raw data into actionable insights.</p>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="container">
+        <div class="section-title">Education</div>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <h3>Master of Computer Applications (MCA)</h3>
+            <h4>Lovely Professional University, Punjab</h4>
+            <p>2025 – 2027 | Specialization: Data Science</p>
+          </div>
+          <div class="edu-card">
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <h4>Himachal Pradesh University</h4>
+            <p>2022 | CGPA: 7.03 | Core: Programming, Databases</p>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-title">Skills</div>
+        <div class="edu-grid">
+          <div class="edu-card"><h3>💻 C++ / OOP Concepts</h3><p>Proficient in object-oriented design and logic building</p></div>
+          <div class="edu-card"><h3>🐍 Python (NumPy, Pandas, Matplotlib)</h3><p>Data cleaning, analysis, and visualization</p></div>
+          <div class="edu-card"><h3>🗄️ SQL & Databases</h3><p>Skilled in queries, joins, normalization</p></div>
+          <div class="edu-card"><h3>🌐 HTML, CSS, JS</h3><p>Front-end website design and interactivity</p></div>
+          <div class="edu-card"><h3>📊 Data Visualization</h3><p>Using Python libraries for analytics storytelling</p></div>
+          <div class="edu-card"><h3>⚙️ Git & Linux</h3><p>Version control, system navigation, scripting</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-title">Projects</div>
+        <div class="media-grid">
+          <div class="media-card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Tourism Website">
+            <div class="media-overlay">🌍 Tourism Website using HTML, CSS & JS</div>
+          </div>
+          <div class="media-card">
+            <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=900&q=80" alt="Movie Recommendation System">
+            <div class="media-overlay">🎬 Movie Recommendation System (Python, Flask, ML)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates">
+      <div class="container">
+        <div class="section-title">Certificates</div>
+        <div class="media-grid">
+          <div class="media-card">
+            <img src="WhatsApp Image 2025-11-02 at 18.27.05_7123f0e6.jpg" alt="C++ Certificate">
+            <div class="media-overlay">C++ Course - Udemy</div>
+          </div>
+          <div class="media-card">
+            <img src="WhatsApp Image 2025-11-02 at 18.22.44_c020e6c3.jpg" alt="Python Flask Certificate">
+            <div class="media-overlay">Python with Flask - Kaggle</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="container">
+        <div class="section-title">Achievements</div>
+        <div class="media-grid">
+          <div class="media-card">
+            <img src="WhatsApp Image 2025-11-02 at 18.39.23_9a0e3ed0.jpg" alt="Hackathon Win">
+            <div class="media-overlay">🏆 Winner - Full Stack Hackathon</div>
+          </div>
+          <div class="media-card">
+            <img src="WhatsApp Image 2025-11-02 at 17.53.27_3de52eaf.jpg" alt="Hackathon Participation">
+            <div class="media-overlay">💡 Participant - Hackathon 2025</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">Contact</div>
+        <p>Email: <strong>bhatiaaneesh3@gmail.com</strong></p>
+        <p>Phone: <strong>+91 8626836831</strong></p>
+        <p>LinkedIn: <a href="#">www.linkedin.com/in/aneesh-bhatia-65166933b</a></p>
+        <p>GitHub: <a href="#">github.com/aneesh</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025 Aneesh</footer>
+
+  <script>
+    const typingEl=document.getElementById('typing');
+    const phrases=["MCA Student","Aspiring Data Scientist","Web Developer","Problem Solver"];
+    let i=0,j=0,del=false;
+    function loop(){
+      let curr=phrases[i];
+      typingEl.textContent=curr.slice(0,j);
+      if(!del && j++===curr.length){del=true;setTimeout(loop,900);return;}
+      if(del && j--===0){del=false;i=(i+1)%phrases.length;}
+      setTimeout(loop,del?60:120);
+    }
+    loop();
+  </script>
+</body>
+</html>
